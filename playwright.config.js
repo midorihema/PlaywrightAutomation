@@ -1,0 +1,30 @@
+// @ts-check
+import { defineConfig, devices } from '@playwright/test';
+
+/**
+ * @see https://playwright.dev/docs/test-configuration
+ */
+const config = ({
+  testDir: './tests',
+  timeout: 40*100,
+  expect: {
+    timeout: 40*10,
+  },
+
+  reporter: 'html',
+  
+  use: {
+
+    browserName : 'chromium',
+    headless : false,
+    screenshot : 'on',
+    trace : 'retain-on-failure',
+
+    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+
+  },
+  
+});
+
+module.exports = config
+
